@@ -14,7 +14,7 @@ Docs: https://expectedparrot.github.io/niles/
 
 License: MIT. The code and bundled Niles artwork are MIT licensed.
 
-Planning a study with Niles? Read the [workflow guide](AGENTS.md) before drafting the plan. It is available before installation.
+Run `niles guide` for the workflow and `niles next` in the project directory for the next step. The [workflow guide](AGENTS.md) is also available before installation.
 
 ## For agents
 
