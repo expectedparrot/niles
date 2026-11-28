@@ -66,6 +66,8 @@ def build_parser() -> argparse.ArgumentParser:
     search = sub.add_parser("search")
     search.add_argument("terms", nargs="+")
 
+    for name in ("guide", "next"):
+        sub.add_parser(name).set_defaults(agent_command="next")
     agent = sub.add_parser("agent")
     agent_sub = agent.add_subparsers(dest="agent_command", required=True)
     agent_sub.add_parser("next")
@@ -345,7 +347,7 @@ def dispatch(args: argparse.Namespace, argv: list[str]) -> Envelope:
                 )
             ],
         )
-    if args.command == "agent":
+    if args.command in ("agent", "guide", "next"):
         return dispatch_agent(args, argv)
     if args.command == "import" and args.target != "csv":
         data = Project.import_archive(Path.cwd(), Path(args.target), replace=args.replace)
@@ -514,7 +516,7 @@ def dispatch_agent(args: argparse.Namespace, argv: list[str]) -> Envelope:
         ]
 
     return ok(
-        "agent next",
+        "agent next" if args.command == "agent" else args.command,
         argv,
         {
             "initialized": initialized,
